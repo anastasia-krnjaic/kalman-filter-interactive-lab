@@ -1,0 +1,30 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Environments
+.venv/
+venv/
+env/
+.env
+.env.*
+!.env.example
+
+# Jupyter checkpoints and local state
+.ipynb_checkpoints/
+
+# OS / editor files
+.DS_Store
+.AppleDouble
+Thumbs.db
+.vscode/
+.idea/
+
+# Build / test artifacts
+build/
+dist/
+*.egg-info/
+.pytest_cache/
+.coverage
+htmlcov/
