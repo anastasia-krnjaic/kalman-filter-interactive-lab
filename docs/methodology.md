@@ -114,6 +114,25 @@ They are ratios of aggregate medians, not medians of per-seed percentage reducti
 
 ![Paired full-trajectory position comparisons](assets/paired-seed-consistency.png)
 
+## Original-route result summary
+
+This table is retained from the original README. It describes Study 1's fixed configurations, not Study 2's tuned models. RMSE columns are medians over 30 sensor realizations; coverage is the mean of per-realization coverage fractions. Outage RMSE uses only outage timestamps and is undefined for continuous positions.
+
+| Scenario | Configuration | Position RMSE [m] | Velocity RMSE [m/s] | Position coverage | Outage RMSE [m] |
+| --- | --- | ---: | ---: | ---: | ---: |
+| Continuous positions | CV-WNA q=2 | 0.655 | 0.421 | 98.0% | — |
+| Continuous positions | CV-WNA q=6 (reference) | 0.711 | 0.439 | 99.1% | — |
+| Continuous positions | CV-WNA q=18 | 0.825 | 0.447 | 99.4% | — |
+| Continuous positions | Singer | 0.640 | 0.412 | 94.8% | — |
+| Position outages | CV-WNA q=2 | 0.689 | 0.422 | 98.2% | 0.871 |
+| Position outages | CV-WNA q=6 (reference) | 0.738 | 0.439 | 99.3% | 0.947 |
+| Position outages | CV-WNA q=18 | 0.847 | 0.447 | 99.5% | 1.016 |
+| Position outages | Singer | 0.667 | 0.412 | 95.0% | 0.808 |
+
+Singer reduces median outage RMSE by **14.7% versus q=6** and **7.3% versus q=2**. Full-route errors are lower on 30/30 seeds against q=6, but on only **27/30 and 26/30 against q=2** (continuous positions / position outages). These descriptive results do not establish statistical significance or generalization beyond this route.
+
+[Full-route position-error figure](assets/model-position-rmse.png) · [Position coverage](assets/position-uncertainty-coverage.png) · [Outage-specific errors](assets/outage-position-rmse.png) · [Per-seed numerical results](results/model-detail.csv). Singer's velocity coverage is about 98%, so near-nominal position coverage does not imply uniform uncertainty calibration across state components.
+
 ## Soft gate and offline smoothing
 
 The position innovation's normalized squared magnitude is computed using the nominal innovation covariance. With `gate_probability=0.99`, the two-dimensional threshold is $-2\log(1-0.99)\approx9.21034$. A position observation above threshold receives weight `threshold/NIS`, and its effective measurement covariance becomes `R/weight`.

@@ -1,8 +1,12 @@
 # Study 2: controlled research extension
 
-Does Singer retain an advantage after both motion-model families are calibrated, and when does soft gating help? **Study 2** separates parameter selection from held-out evaluation on new synthetic routes. It leaves the [Study 1 original-route benchmark](methodology.md), notebook, explorer, and presentation assets unchanged.
+Singer's advantage in Study 1 raised two questions: does a more complex motion model still help after **parameter tuning**, and when does **soft gating** improve tracking? Tuning uses designated training routes; the selected settings are frozen before evaluation on different, held-out routes.
 
-The main result is modest: **calibrated CV-WNA scores 0.661646 m and calibrated Singer 0.666673 m** on the held-out aggregate, a 0.8% higher error for Singer. The original Singer configuration still improves on original CV q=2 and q=6 by 1.1% and 7.4%, respectively. Parameter selection therefore matters more here than the fixed-configuration comparison suggests. Gating helps most with injected spikes, but worsens some individual runs and gives no consistent accuracy benefit without injections.
+The tuned models have comparable held-out accuracy: their aggregate scores differ by approximately **5 mm**. The original Singer configuration still improves on original CV q=2 and q=6, but tuning narrows that advantage. With injected position spikes, gating usually helps; without injections its median effect is negligible, and individual runs can get worse in either condition. These are conditional synthetic results, not evidence that one method always wins.
+
+Start with the [experimental design](#protocol-fixed-before-results), [parameter-tuning results](#calibration-and-sensitivity), [held-out model comparisons](#held-out-accuracy-and-paired-comparisons), [gating experiment](#what-does-soft-gating-contribute), or [reproduction instructions](#metrics-implementation-and-reproduction). The [Study 1 benchmark](methodology.md) remains unchanged.
+
+The detailed tables and published CSVs retain their original terminology: **“calibration” / “calibrated” denote parameter tuning**. Here **uncertainty calibration** means agreement between reported uncertainty regions and observed coverage. The protocol, file names, identifiers, and numerical results are preserved.
 
 ## Protocol fixed before results
 
@@ -77,6 +81,8 @@ The five labels distinguish calibration-selected configurations from the origina
 ![Held-out accuracy for all five configurations](assets/research/heldout-model-comparison.png)
 
 The predeclared overall score averages 18 equally weighted per-path/per-condition medians, rather than pooling all timestamps or taking a median of this table. Scores are **0.661646 / 0.666673 / 0.680986 / 0.727171 / 0.673492 m**, in table-column order. Calibration improves CV over q=2 by 2.8% and over q=6 by 9.0%; it improves Singer over its original setting by 1.0%. These are descriptive reductions in this score, not estimates of population-wide benefit.
+
+Original Singer reduces this score by **1.1% versus original CV q=2** and **7.4% versus q=6**. After parameter tuning, Singer's score is **0.8% higher** than CV's, a difference of just **0.00502682115840325 m**. Neither ranking establishes universal model superiority.
 
 Paired differences are formed **before aggregation**, matching trajectory, availability, and seed. Negative values favor calibrated Singer. An IQR is the 25th–75th percentile range of paired differences, not a confidence interval.
 
@@ -172,7 +178,7 @@ python research/plot_results.py \
   --results "$RESEARCH_WORK/results" --output "$RESEARCH_WORK/figures"
 ```
 
-These commands write new results and figures outside the repository, preserving published files even if another environment produces roundoff differences. The runner's default output is `research/results/` and the plotter's is `docs/assets/research/`; omit output overrides only for an intentional refresh. Use a fresh external cache for a timing reproduction. A cache is tied to protocol, runner, and notebook hashes and stores reusable metrics plus predefined example time series. `--stage all` performs the same calibration-then-evaluation sequence. Requirements are not pinned; tested core versions were Python 3.12.2, NumPy 2.5.5, pandas 3.1.2, Matplotlib 3.11.2, SciPy 1.18.1, and pytest 9.2.0.
+These commands write new results and figures outside the repository, preserving published files even if another environment produces roundoff differences. The runner's default output is `research/results/` and the plotter's is `docs/assets/research/`; omit output overrides only for an intentional refresh. **Use a fresh external cache and output directory whenever you switch computational environments**, including Python or numerical-library versions. Existing cache guards check protocol, runner, and notebook hashes, not environment versions; reusing a cache could silently reuse previous-environment metrics. A new output directory also keeps a previous frozen selection separate. Use a fresh cache for timing reproduction. The cache stores reusable metrics plus predefined example time series. `--stage all` performs the same calibration-then-evaluation sequence. Requirements are not pinned; tested core versions were Python 3.12.2, NumPy 2.5.5, pandas 3.1.2, Matplotlib 3.11.2, SciPy 1.18.1, and pytest 9.2.0.
 
 Actual execution produced **1,080 calibration + 1,800 primary held-out + 1,920 ablation = 4,800 logical records**. There were **4,320 unique filter runs**: 1,080 calibration, 1,800 primary, and 1,440 additional ablation runs; 480 contaminated gated results were reused. Calibration took **14.446 s**, evaluation **49.070 s**, total **63.516 s** wall time for the two invocations. Timed filter-plus-metric evaluation totaled 55.220 s. These are observations from one environment, not performance guarantees. [Provenance](../research/results/provenance.json) records hashes, versions, exact timing, and counts.
 
@@ -190,6 +196,30 @@ The accepted independent review, reported by the project author, reproduced **al
 
 Recording hashes differed across numerical environments for smooth and abrupt trajectories, while **paired recording identity within each environment remained exact**. These hashes encode numerical array bytes, so roundoff in analytic trajectory evaluation can change a hash even when the recordings and results agree numerically. Likewise, 17-digit CSV output preserves small floating-point differences and need not be byte-identical. Verify the frozen protocol and implementation hashes, then compare numerical values, undefined masks, coverage, selections, and pairing within each environment. Cross-environment hash equality is not required for numerical reproducibility.
 
+### Reproducing the README summary figures
+
+The two concise README figures are a presentation summary of the published results. Generate them without running either experiment:
+
+```bash
+python scripts/plot_readme_summaries.py
+# Optional: keep regenerated images outside the checkout.
+python scripts/plot_readme_summaries.py --output /tmp/kalman-summary-figures
+```
+
+The [separate plotter](../scripts/plot_readme_summaries.py) reads only [heldout-overall.csv](../research/results/heldout-overall.csv) and [ablation.csv](../research/results/ablation.csv), using the existing runtime dependencies. It prints the source scores and full-precision paired summaries. It does not import the numerical engine, tune parameters, or modify result files.
+
+- [Original versus tuned model performance](assets/research/model-tuning-summary.png) shows all five scores on the same held-out dataset. Each score is the equal mean of 18 per-path/per-availability median position RMSEs, not a pooled timestamp RMSE. The labeled linear axis is restricted to the score range; CV q=6 is a secondary dashed reference.
+- [Effect of robust gating](assets/research/gating-summary.png) pairs ordinary and gated estimates by trajectory, availability, seed, configuration, model label, and spike probability. The plotter rejects missing/duplicate method pairs and mismatched recording hashes. It computes **gated minus ordinary** RMSE before pooling comparisons; negative values mean improvement. Ties have absolute difference at most 1e-12 m, consistent with the existing subgroup summaries.
+
+Each condition pools **480 pairs**: two tuned models × six paths × two position-availability conditions (continuous / extended outage) × 20 seeds. The two models reuse 240 recordings per condition; shared noise streams also correlate paths and availability conditions. These are descriptive comparisons, not independent trials. This pooled presentation supplements the original subgroup analysis above and does not change the protocol or results.
+
+| Position-spike condition | Median paired change [m] | Improved | Worsened | Tied |
+| --- | ---: | ---: | ---: | ---: |
+| No injections | +0.0000035855744380253185 | 148/480 (30.8%) | 240/480 (50.0%) | 92/480 (19.2%) |
+| 1% injection probability | -0.06186923442619946 | 419/480 (87.3%) | 61/480 (12.7%) | 0/480 (0.0%) |
+
+An independent CSV calculation reproduced the counts and medians above. Rebuilding the five overall scores from the per-run held-out records agreed within 1.11e-16 m. These checks use accepted results; no new filter runs are needed.
+
 ### Artifact inventory
 
 | Location | Contents |
@@ -202,7 +232,9 @@ Recording hashes differed across numerical environments for smooth and abrupt tr
 | `research/results/outage-timeseries.csv` | All 6,000 rows for the predefined examples. |
 | `research/results/protocol-lock.json`, `provenance.json`, `validation.json` | Execution, integrity, and independent-audit evidence. |
 | `tests/test_research.py` | Focused extension regression tests. |
-| `docs/assets/research/` | Six PNGs: trajectories, calibration, held-out accuracy, uncertainty/sharpness, gating, outage evolution (1.05 MB combined). |
+| `docs/assets/research/` | Six original PNGs: trajectories, calibration, held-out accuracy, uncertainty/sharpness, gating, outage evolution (1.05 MB combined); all preserved. |
+| `scripts/plot_readme_summaries.py` | CSV-only exporter for the two README summary figures. |
+| `docs/assets/research/model-tuning-summary.png`, `gating-summary.png` | New presentation summaries: 1440×784 and 1440×656 pixels (196,273 bytes combined). |
 
 ## Interpretation and limitations
 
