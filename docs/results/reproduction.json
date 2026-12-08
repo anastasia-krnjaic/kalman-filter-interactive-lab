@@ -1,0 +1,20 @@
+{
+  "python": "3.12.2",
+  "packages": {
+    "numpy": "2.5.5",
+    "matplotlib": "3.11.2",
+    "pandas": "3.1.2",
+    "ipython": "9.19.1",
+    "jupyterlab": "4.6.7",
+    "nbclient": "0.11.0",
+    "nbformat": "5.11.1"
+  },
+  "notebook_sha256": "a5b742890dfd0a7dc50a15efcb7a958441c5a946d34df74ee5afacf317cedeaf",
+  "model_detail_rows": 240,
+  "explorer_metric_records": 480,
+  "standalone_html_bytes": 10442337,
+  "checks": [
+    "60 Singer rows equal explorer gated-filter metrics exactly",
+    "30 seeds: shared available positions, all velocities and truth agree across scenarios"
+  ]
+}

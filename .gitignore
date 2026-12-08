@@ -28,3 +28,6 @@ dist/
 .pytest_cache/
 .coverage
 htmlcov/
+
+# Local standalone notebook exports
+kalman_exports/

@@ -1,0 +1,7 @@
+scenario,q,singer_win_fraction
+Continuous positions,2,0.90000000000000002
+Continuous positions,6,1
+Continuous positions,18,1
+Position outages,2,0.8666666666666667
+Position outages,6,1
+Position outages,18,1

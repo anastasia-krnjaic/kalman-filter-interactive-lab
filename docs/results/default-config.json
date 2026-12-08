@@ -1,0 +1,30 @@
+{
+  "position_interval_s": 0.5,
+  "velocity_interval_s": 0.5,
+  "velocity_enabled": true,
+  "speed_mps": 2.0,
+  "smoothing_enabled": false,
+  "seed_start": 100,
+  "seed_count": 30,
+  "outlier_handling_enabled": true,
+  "gate_probability": 0.99,
+  "position_spike_probability": 0.01,
+  "position_spike_sd_m": 8.0,
+  "position_noise_sd_m": [
+    1.6,
+    1.1
+  ],
+  "position_noise_correlation": 0.35,
+  "velocity_noise_sd_mps": [
+    0.25,
+    0.35
+  ],
+  "acceleration_enabled": true,
+  "cv_acceleration_spectral_density_m2_s3": 6.0,
+  "acceleration_sd_mps2": 1.0,
+  "acceleration_correlation_s": 3.0,
+  "uncertainty_display_max_position_age_s": 5.0,
+  "initial_position_sd_m": 2.0,
+  "initial_velocity_sd_mps": 2.0,
+  "dt": 0.1
+}
