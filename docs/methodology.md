@@ -1,6 +1,6 @@
-# Methodology and interpretation
+# Study 1: methodology and interpretation
 
-This document describes the implementation in [the notebook](../kalman_filter_interactive_lab.ipynb), including distinctions needed to interpret the portfolio figures. The notebook remains the source of the numerical implementation and educational explanations.
+This document describes **Study 1**, the original fixed-configuration route benchmark in [the notebook](../kalman_filter_interactive_lab.ipynb), and the shared estimation methods. **[Study 2](research-extension.md)** separately calibrates the same model families and evaluates held-out synthetic routes and soft gating. The notebook remains the source of the numerical implementation and educational explanations.
 
 The reproduced data are available as [per-seed results](results/model-detail.csv), [model summaries](results/model-summary.csv), and [paired comparison summaries](results/paired-summary.csv). [The configuration](results/default-config.json) records the settings used; [the reproduction record](results/reproduction.json) records dependency versions, the notebook checksum, output counts, and executed consistency checks.
 
@@ -68,7 +68,7 @@ The integrated acceleration autocovariance motivates the reference scale
 
 $$q_{\mathrm{reference}}=2\sigma_a^2\tau=6\;\mathrm{m^2/s^3}.$$
 
-This scale does not make the two models equivalent or establish an optimal CV setting. The supplied q=2 setting has the smallest median errors among the tested CV settings; it must remain visible alongside the q=6 reference. These fixed parameter values were retained without tuning in Phase 1.
+This scale does not make the two models equivalent or establish an optimal CV setting. The supplied q=2 setting has the smallest median errors among the tested CV settings; it must remain visible alongside the q=6 reference. These fixed parameter values were retained without tuning for Study 1; Study 2 reports separate calibration-selected configurations.
 
 ### Shared prior and measurement updates
 
@@ -100,7 +100,7 @@ $$e_t^\top P_{p,t}^{-1}e_t\leq\chi^2_{2,0.95}=5.991464547107979.$$
 
 The calculation uses the full 2×2 position covariance, including its cross-covariance. It includes prediction-only timestamps and periods when uncertainty regions are hidden in the interface. Every run has the same number of timestamps, so the mean of per-seed coverage fractions also equals the pooled fraction for that scenario and model.
 
-**A nominal 95% region is a joint two-dimensional region at one timestamp.** It is not two separate 95% coordinate intervals or a simultaneous 95% confidence band for the whole route. Aggregate coverage near 95% describes this evaluation; it does not prove calibration in each motion phase, during every outage, or at every uncertainty level. Coverage above 95% is overcoverage, not higher estimation accuracy. Region size and conditional calibration are not separately evaluated by this benchmark.
+**A nominal 95% region is a joint two-dimensional region at one timestamp.** It is not two separate 95% coordinate intervals or a simultaneous 95% confidence band for the whole route. Aggregate coverage near 95% describes this evaluation; it does not prove calibration in each motion phase, during every outage, or at every uncertainty level. Coverage above 95% is overcoverage, not higher estimation accuracy. Region size and conditional calibration are not separately evaluated by Study 1; Study 2 additionally reports ellipse area and outage-specific coverage.
 
 ### Relative reductions and paired comparisons
 
@@ -134,11 +134,11 @@ The explorer precomputes both filtered and smoothed histories even though defaul
 - Map bounds follow the course and sensor locations. Estimates outside those bounds may be clipped; their full errors remain in the error plots.
 - Missing-fix crosses are annotations at the simulated true location. There is no measured position at a missing fix, and the filter receives none.
 
-## Limitations and pre-existing issues
+## Scope, limitations, and validation history
 
-The experiment uses synthetic observations, one route, fixed sensor assumptions, one Singer setting, and three CV settings. It includes no independent validation on real-world sensor recordings, no parameter-optimization study, and no expanded scenario search. The soft gate is a heuristic robustness mechanism; aggregate empirical coverage alone does not establish a fully calibrated posterior. Offline smoothing requires future data. The work supports a computational study and educational laboratory, with no safety-critical or production-deployment claim.
+Study 1 uses synthetic observations, one route, fixed sensor assumptions, one Singer setting, and three CV settings. It includes no parameter calibration or expanded trajectory search. Study 2 adds these controlled comparisons, but neither study includes independent validation on real-world sensor recordings. The soft gate is a heuristic robustness mechanism; aggregate empirical coverage alone does not establish a fully calibrated posterior. Offline smoothing requires future data. The work supports a computational study and educational laboratory, with no safety-critical or production-deployment claim.
 
-Phase 3 independently validates the numerical implementation; see [validation methods and measured agreement](validation.md).
+The Phase 3 review independently validated the numerical implementation; see [validation methods and measured agreement](validation.md).
 
 - The stale custom notebook metadata (Q=0 and two-model descriptions) was corrected, and obsolete validation claims were replaced by a link to current evidence.
 - The embedded JavaScript harness now reads positions from the selected decoded run. Its smoke results are reported separately from real-browser checks.

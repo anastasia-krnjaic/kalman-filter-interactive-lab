@@ -1,10 +1,10 @@
-# Standalone explorer: deployment feasibility
+# Standalone explorer: historical deployment assessment
 
 Historical Phase 1 feasibility assessment. GitHub Pages deployment has since been removed from the roadmap; this document is retained for provenance, not as a planned phase.
 
-The existing explorer is suitable for a static GitHub Pages demo in a later phase. Python performs the simulation, filtering, smoothing, and metric calculations before export; the browser displays those saved results. No server-side Python or new application framework is needed.
+The original assessment found the existing explorer technically suitable for a static GitHub Pages demo. Python performs the simulation, filtering, smoothing, and metric calculations before export; the browser displays those saved results. No server-side Python or new application framework is needed.
 
-This phase investigates feasibility only. No Pages configuration, deployment workflow, repository settings, or remote settings were changed. The large standalone HTML was generated outside the repository and is not included in the Phase 1 files.
+That assessment investigated feasibility only. No Pages configuration, deployment workflow, repository settings, or remote settings were changed. The large standalone HTML was generated outside the repository and is not included in the Phase 1 files.
 
 ## Verified export and size
 
@@ -18,7 +18,7 @@ The destination contains `kalman_explorer.html`, `kalman_metrics.csv`, and `kalm
 
 The HTML embeds its CSS, JavaScript, system-font declarations, recorded data, and compressed numerical arrays. Source inspection found no external scripts, stylesheets, fonts, images, or network-data requests. Its use of `Response` decodes in-memory streams; it does not fetch a remote resource. The standalone file can be opened directly in a compatible browser without a Python backend.
 
-## What the public demo would show
+## Exported explorer content
 
 The default export contains **Singer estimates for 30 seeds and two scenarios**, with four sensor-fusion methods: position only, velocity only, ordinary fusion, and gated fusion. Its 60 recorded cases include 480 method/mode metric records covering causal filtering and offline smoothing.
 
@@ -35,10 +35,10 @@ Available controls select the scenario, seed, filtering or offline smoothing, ph
 
 Hosting behavior, deployed response headers, transfer compression, caching, and cross-platform performance remain unverified because no site was deployed.
 
-## Minimal next-phase approach
+## Historical deployment proposal — not an active plan
 
-After Phase 1 review, generate the existing default explorer reproducibly into a temporary build directory, copy it to `index.html`, and publish only that static directory through a GitHub Pages artifact workflow. This keeps large generated HTML out of source history. Use the standard `configure-pages`, `upload-pages-artifact`, and `deploy-pages` actions, following [GitHub's custom workflow documentation](https://docs.github.com/en/pages/getting-started-with-github-pages/using-custom-workflows-with-github-pages).
+The original proposal was to generate the default explorer reproducibly into a temporary build directory, copy it to `index.html`, and publish only that static directory through a GitHub Pages artifact workflow. The intent was to keep large generated HTML out of source history. It identified the standard `configure-pages`, `upload-pages-artifact`, and `deploy-pages` actions, following [GitHub's custom workflow documentation](https://docs.github.com/en/pages/getting-started-with-github-pages/using-custom-workflows-with-github-pages).
 
-A branch-based static deployment is also possible, with `.nojekyll` in the publishing root to bypass Jekyll processing. A direct artifact workflow does not require that file or a Jekyll build. The artifact approach is preferable here because it avoids committing each generated export. See [GitHub's publishing-source guidance](https://docs.github.com/en/pages/getting-started-with-github-pages/configuring-a-publishing-source-for-your-github-pages-site).
+The assessment also considered a branch-based static deployment with `.nojekyll` in the publishing root. It preferred an artifact workflow, which would avoid a Jekyll build and committing each generated export. See [GitHub's publishing-source guidance](https://docs.github.com/en/pages/getting-started-with-github-pages/configuring-a-publishing-source-for-your-github-pages-site).
 
-Before publishing, verify a clean export in current desktop browsers and on a phone, including initial loading, all tabs, seed/scenario changes, smoothing, and playback. Link the demo to the notebook and state clearly that it shows precomputed synthetic experiments. Deployment and any interface changes belong to the next reviewed phase.
+The proposal called for desktop and phone checks of loading, tabs, seed/scenario changes, smoothing, and playback before any publication, with clear labeling of precomputed synthetic estimates. It was not implemented. Deployment was removed from the roadmap; no deployment or interface work is planned.

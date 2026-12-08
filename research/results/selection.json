@@ -1,0 +1,229 @@
+{
+  "protocol_sha256": "6f3611a4ce2922a7b212f07f7fd4c7880bc9a170551c954716b11732820e9874",
+  "calibration_sha256": "8c223a7e38c3276dfff936b896d3c9cc15dfd7d9ebdcb780b6734dbb9ad03d49",
+  "selected": {
+    "cv": {
+      "config_id": "cv_q0.06",
+      "model_family": "cv",
+      "motion_model": "cv_white_noise",
+      "q": 0.06,
+      "acceleration_sd": null,
+      "correlation_time": null,
+      "selection_score": 0.6591786907454024,
+      "boundary_parameters": []
+    },
+    "singer": {
+      "config_id": "singer_sd0.3_tau9",
+      "model_family": "singer",
+      "motion_model": "singer",
+      "q": null,
+      "acceleration_sd": 0.3,
+      "correlation_time": 9.0,
+      "selection_score": 0.6581055807365757,
+      "boundary_parameters": [
+        "acceleration_sd",
+        "correlation_time"
+      ]
+    }
+  },
+  "scores": [
+    {
+      "config_id": "cv_q0.02",
+      "model_family": "cv",
+      "motion_model": "cv_white_noise",
+      "q": 0.02,
+      "acceleration_sd": null,
+      "correlation_time": null,
+      "candidate_order": 0,
+      "selection_score": 0.6713186545980029,
+      "cells": 6
+    },
+    {
+      "config_id": "cv_q0.06",
+      "model_family": "cv",
+      "motion_model": "cv_white_noise",
+      "q": 0.06,
+      "acceleration_sd": null,
+      "correlation_time": null,
+      "candidate_order": 1,
+      "selection_score": 0.6591786907454024,
+      "cells": 6
+    },
+    {
+      "config_id": "cv_q0.2",
+      "model_family": "cv",
+      "motion_model": "cv_white_noise",
+      "q": 0.2,
+      "acceleration_sd": null,
+      "correlation_time": null,
+      "candidate_order": 2,
+      "selection_score": 0.6634705800334818,
+      "cells": 6
+    },
+    {
+      "config_id": "cv_q0.6",
+      "model_family": "cv",
+      "motion_model": "cv_white_noise",
+      "q": 0.6,
+      "acceleration_sd": null,
+      "correlation_time": null,
+      "candidate_order": 3,
+      "selection_score": 0.6722996759044735,
+      "cells": 6
+    },
+    {
+      "config_id": "cv_q2",
+      "model_family": "cv",
+      "motion_model": "cv_white_noise",
+      "q": 2.0,
+      "acceleration_sd": null,
+      "correlation_time": null,
+      "candidate_order": 4,
+      "selection_score": 0.6981737931779017,
+      "cells": 6
+    },
+    {
+      "config_id": "cv_q6",
+      "model_family": "cv",
+      "motion_model": "cv_white_noise",
+      "q": 6.0,
+      "acceleration_sd": null,
+      "correlation_time": null,
+      "candidate_order": 5,
+      "selection_score": 0.7580683850130169,
+      "cells": 6
+    },
+    {
+      "config_id": "cv_q18",
+      "model_family": "cv",
+      "motion_model": "cv_white_noise",
+      "q": 18.0,
+      "acceleration_sd": null,
+      "correlation_time": null,
+      "candidate_order": 6,
+      "selection_score": 0.8834594264868066,
+      "cells": 6
+    },
+    {
+      "config_id": "cv_q54",
+      "model_family": "cv",
+      "motion_model": "cv_white_noise",
+      "q": 54.0,
+      "acceleration_sd": null,
+      "correlation_time": null,
+      "candidate_order": 7,
+      "selection_score": 1.0808238594204527,
+      "cells": 6
+    },
+    {
+      "config_id": "cv_q162",
+      "model_family": "cv",
+      "motion_model": "cv_white_noise",
+      "q": 162.0,
+      "acceleration_sd": null,
+      "correlation_time": null,
+      "candidate_order": 8,
+      "selection_score": 1.35455601924126,
+      "cells": 6
+    },
+    {
+      "config_id": "singer_sd0.3_tau1",
+      "model_family": "singer",
+      "motion_model": "singer",
+      "q": null,
+      "acceleration_sd": 0.3,
+      "correlation_time": 1.0,
+      "candidate_order": 9,
+      "selection_score": 0.6587706019929804,
+      "cells": 6
+    },
+    {
+      "config_id": "singer_sd0.3_tau3",
+      "model_family": "singer",
+      "motion_model": "singer",
+      "q": null,
+      "acceleration_sd": 0.3,
+      "correlation_time": 3.0,
+      "candidate_order": 10,
+      "selection_score": 0.6583486241513178,
+      "cells": 6
+    },
+    {
+      "config_id": "singer_sd0.3_tau9",
+      "model_family": "singer",
+      "motion_model": "singer",
+      "q": null,
+      "acceleration_sd": 0.3,
+      "correlation_time": 9.0,
+      "candidate_order": 11,
+      "selection_score": 0.6581055807365757,
+      "cells": 6
+    },
+    {
+      "config_id": "singer_sd1_tau1",
+      "model_family": "singer",
+      "motion_model": "singer",
+      "q": null,
+      "acceleration_sd": 1.0,
+      "correlation_time": 1.0,
+      "candidate_order": 12,
+      "selection_score": 0.6633713129562132,
+      "cells": 6
+    },
+    {
+      "config_id": "singer_sd1_tau3",
+      "model_family": "singer",
+      "motion_model": "singer",
+      "q": null,
+      "acceleration_sd": 1.0,
+      "correlation_time": 3.0,
+      "candidate_order": 13,
+      "selection_score": 0.6628297472365431,
+      "cells": 6
+    },
+    {
+      "config_id": "singer_sd1_tau9",
+      "model_family": "singer",
+      "motion_model": "singer",
+      "q": null,
+      "acceleration_sd": 1.0,
+      "correlation_time": 9.0,
+      "candidate_order": 14,
+      "selection_score": 0.6614230374804169,
+      "cells": 6
+    },
+    {
+      "config_id": "singer_sd3_tau1",
+      "model_family": "singer",
+      "motion_model": "singer",
+      "q": null,
+      "acceleration_sd": 3.0,
+      "correlation_time": 1.0,
+      "candidate_order": 15,
+      "selection_score": 0.6670952104059354,
+      "cells": 6
+    },
+    {
+      "config_id": "singer_sd3_tau3",
+      "model_family": "singer",
+      "motion_model": "singer",
+      "q": null,
+      "acceleration_sd": 3.0,
+      "correlation_time": 3.0,
+      "candidate_order": 16,
+      "selection_score": 0.6659525912064329,
+      "cells": 6
+    },
+    {
+      "config_id": "singer_sd3_tau9",
+      "model_family": "singer",
+      "motion_model": "singer",
+      "q": null,
+      "acceleration_sd": 3.0,
+      "correlation_time": 9.0,
+      "candidate_order": 17,
+      "selection_score": 0.6647817364957883,
+      "cells": 6
+    }
+  ]
+}

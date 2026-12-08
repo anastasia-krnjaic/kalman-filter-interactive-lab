@@ -1,0 +1,48 @@
+{
+  "protocol_sha256": "6f3611a4ce2922a7b212f07f7fd4c7880bc9a170551c954716b11732820e9874",
+  "notebook_sha256": "d7bff172b1b4d40c696ef13e4a83ae70ef260871b27ca9a1d96fdfcac01a7591",
+  "runner_sha256": "78d45cbf0cb70730ca65086cb3e0255225eda237b0d362a22ae09c1eb788cd5c",
+  "python": "3.12.2",
+  "packages": {
+    "numpy": "2.5.5",
+    "pandas": "3.1.2"
+  },
+  "completed_stages": [
+    "calibration",
+    "evaluation"
+  ],
+  "unique_filter_runs": 4320,
+  "actual_filter_evaluations": 4320,
+  "filter_seconds": 55.21994407882448,
+  "invocations": [
+    {
+      "stage": "calibration",
+      "wall_seconds": 14.44633058400359,
+      "new_filter_evaluations": 1080
+    },
+    {
+      "stage": "evaluation",
+      "wall_seconds": 49.06974695797544,
+      "new_filter_evaluations": 3240
+    }
+  ],
+  "total_completed_invocation_seconds": 63.51607754197903,
+  "new_filters_this_invocation": 3240,
+  "last_stage": "evaluation",
+  "files": {
+    "heldout-summary.csv": "1dce1bcd1e42fba6632fc8c5437b842dce6fe8d4d9047285acb3e6b4c8afaaeb",
+    "ablation-summary.csv": "22fc7e12d0a0dc30516b9c4956024c9e6f90fc69b7e1e0e9f99c82f2ec2de72e",
+    "calibration.csv": "8c223a7e38c3276dfff936b896d3c9cc15dfd7d9ebdcb780b6734dbb9ad03d49",
+    "heldout-trajectory-summary.csv": "1ee8a66f482f72a969c731c11d41a828ebcc9c1b85cda18795b66785225c84c7",
+    "calibration-scores.csv": "aab9884cdee9225ebe603b37bec913377c90f8c0e2703a3f8a585dcc3f17c523",
+    "heldout-overall.csv": "018f9d95a3b1008afe3e82539ccc885240c8ad5885e3968882f3858f750ec8c2",
+    "paired-summary.csv": "80996f0230c5da1a8899dfefb66ccdd39a1e159e1c265aed3b5f068fcfecd2b0",
+    "ablation-paired-summary.csv": "328dfc009bf9088fa9be494de3bab4c336b81a6d8ec9d4e40c7dc4b7a926dfb1",
+    "heldout.csv": "3f5a8e9c5c6bb99df913b3f43b051089c48b213d8da5f3a1775d9b4beaff7e40",
+    "ablation.csv": "8a72ec118a795674b478d7c2641855dd1a4f58ebd44693b1663c8195d534a1c5",
+    "ablation-trajectory-summary.csv": "03fa4df325e490f92a97569d152d59a123b60731b34eb4fa52b3ee2ea0361a6f",
+    "outage-timeseries.csv": "552d1582e0fd109e36a46cf1215371a64e857f1488819bcd53002cf1bf0b59ea"
+  },
+  "logical_result_rows": 4800,
+  "reused_filter_results": 480
+}

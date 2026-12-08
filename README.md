@@ -10,36 +10,30 @@ A reproducible computational study and interactive educational laboratory for 2D
 
 ## Research questions and key findings
 
-- How do CV-WNA and correlated acceleration models compare on a maneuvering route?
-- What changes when position measurements disappear while velocity measurements continue?
-- Do nominal 95% uncertainty regions match observed errors?
+Does a motion-model advantage survive parameter calibration? How do position outages affect accuracy when velocity readings continue? When does robust gating help, and are reported uncertainties calibrated?
 
-The default benchmark was reproduced with **30 paired sensor realizations, seeds 100–129**, on the **same underlying route**. Every configuration uses causal gated fusion. RMSE measures estimation error; smaller is better.
+Two paired synthetic studies address these questions using **causal filtering**:
 
-**Main findings on this route:**
+- **Study 1 — fixed configurations on the original route:** Singer reduces median full-route position RMSE by **10.0% / 9.6% versus reference CV-WNA q=6**, and **2.3% / 3.2% versus q=2** (continuous positions / position outages).
+- **Study 2 — calibration and held-out routes:** calibration changes the aggregate ranking. Selected CV-WNA scores **0.661646 m**, versus **0.666673 m** for selected Singer, whose score is 0.8% higher. This score averages per-route/per-condition median RMSEs. Neither model is universally superior.
+- **Robust gating has conditional benefits:** with injected spikes, it reduces median paired RMSE in every tested Study 2 ablation group, but worsens **5–20%** of individual pairs. Without injections, median effects are negligible and **45–55%** of pairs worsen. Downweighting a reading does not establish a sensor fault.
 
-- **Position accuracy:** Singer reduced median full-trajectory RMSE by **10.0% / 9.6% versus reference q=6**, and **2.3% / 3.2% versus q=2**, the strongest tested CV-WNA setting (continuous positions / position outages).
-- **During outages:** Singer reduced median outage-specific position RMSE by **14.7% versus q=6** and **7.3% versus q=2**. These gains concern only the missing-position windows.
-- **Uncertainty calibration:** Singer's nominal 95% position regions contained the true position at **94.8% / 95.0%** of evaluated timestamps—close to the intended 95 out of 100. The tested CV settings contained truth more often, about **98–99.5%**, indicating conservative coverage. Coverage describes uncertainty reliability, separately from estimation accuracy.
+## Implementation and validation highlights
 
-## Implementation highlights
+- NumPy implementations of CV-WNA and Singer motion models, Kalman filtering, Joseph-form covariance updates, innovation-based soft gating, and offline RTS smoothing.
+- Configurable synthetic sensors with correlated position noise, intermittent observations, and random position outliers; paired experiments measure accuracy, coverage, and uncertainty-region area.
+- A self-contained browser explorer with synchronized trajectory playback, uncertainty visualization, and quantitative analysis of precomputed runs.
+- **52 mathematical/research tests**, including independent **Van Loan discretization**, **batch Gaussian conditioning for RTS smoothing**, and **causality checks** using changed future observations. [Validation methods and measured agreement](docs/validation.md).
 
-- NumPy implementations of CV-WNA and Singer motion models, Kalman filtering, innovation-based soft gating, and offline RTS smoothing.
-- Configurable synthetic sensor experiments with correlated measurement noise, intermittent observations, and random position outliers.
-- Paired numerical experiments evaluating estimation accuracy, robustness to position outages, and empirical uncertainty calibration.
-- A self-contained browser explorer with synchronized trajectory playback, uncertainty visualization, and quantitative performance analysis.
+## Study 1 — original route, fixed configurations
 
-## Experimental setup
-
-The 160-second route includes bends, loops, a U-turn, and a sharp corner. Simulation runs at 0.1 s; position and velocity readings arrive every 0.5 s. Gaussian position noise has axis SDs 1.6/1.1 m and correlation 0.35; velocity SDs are 0.25/0.35 m/s. Position readings have a 1% probability of an additional zero-mean Gaussian spike, SD 8 m per axis.
+The 160-second route includes bends, loops, a U-turn, and a sharp corner. Evaluation uses a 0.1 s grid; position and velocity readings arrive every 0.5 s. Position noise has axis SDs 1.6/1.1 m and correlation 0.35; velocity SDs are 0.25/0.35 m/s. Position readings have a 1% probability of an additional Gaussian spike, SD 8 m per axis.
 
 ![Synthetic route, nine motion phases, and scheduled position outages](docs/assets/course-and-outages.png)
 
-Position outages cover **[44, 56) s and [150, 156) s**; velocity remains available. Each model receives identical measurements for each scenario/seed, the same nominal sensor covariances, common position/velocity prior, and measurement-update method. Noise is drawn before outage masking. [Actual sensor-input figure](docs/assets/sensor-inputs.png) · [Full protocol](docs/methodology.md).
+Position outages cover **[44, 56) s and [150, 156) s**; velocity remains available. The **30 paired seeds, 100–129**, represent sensor realizations on one route. All configurations receive identical observations, nominal sensor covariances, position/velocity prior, and gated-fusion update method. [Sensor inputs](docs/assets/sensor-inputs.png) · [Methodology](docs/methodology.md).
 
-## Motion models and quantitative results
-
-**CV-WNA** estimates position and velocity; white-noise acceleration allows departures from constant velocity. Its process intensity q is tested at 2, 6, and 18 m²/s³. **Singer** also estimates acceleration, allowing maneuvers to persist with a 3 s correlation time and stationary acceleration SD 1 m/s². The reference q=6 follows the integrated acceleration autocovariance scale, not exact equivalence between models.
+**CV-WNA** allows white-noise acceleration around constant-velocity motion; q controls its process intensity. **Singer** estimates correlated acceleration, which can represent persistent maneuvers. Study 1 tests CV q=2, 6, 18 m²/s³ and Singer acceleration SD 1 m/s² with correlation time 3 s. The q values are settings of one model family. **q=6 is a reference scale, not an optimal CV configuration**; q=2 is the strongest tested CV setting here.
 
 | Scenario | Configuration | Position RMSE [m] | Velocity RMSE [m/s] | Position coverage | Outage RMSE [m] |
 | --- | --- | ---: | ---: | ---: | ---: |
@@ -52,35 +46,39 @@ Position outages cover **[44, 56) s and [150, 156) s**; velocity remains availab
 | Position outages | CV-WNA q=18 | 0.847 | 0.447 | 99.5% | 1.016 |
 | Position outages | Singer | 0.667 | 0.412 | 95.0% | 0.808 |
 
-RMSE columns are medians of per-seed 2D vector RMSEs; coverage is the mean of per-seed coverage fractions. Position/velocity RMSE and coverage use the full trajectory. **Outage RMSE uses only timestamps inside the outages**; it is undefined for continuous positions. [Full-precision results and definitions](docs/methodology.md).
+RMSE columns are medians of per-seed 2D vector RMSEs; coverage is the mean of per-seed coverage fractions. **Outage RMSE uses only outage timestamps**, and is undefined for continuous positions. Singer reduces median outage RMSE by **14.7% versus q=6** and **7.3% versus q=2**. Its full-route RMSE is lower on 30/30 seeds against q=6, but on only **27/30 and 26/30 against q=2**. These are descriptive comparisons, without significance claims.
 
-Singer won the full-trajectory comparison on 30/30 seeds against q=6 in each scenario, but only **27/30 and 26/30 against q=2**. These are descriptive paired comparisons, without a statistical significance claim. q=6 is a reference scale, **not an optimal baseline**; the three q values are settings of one model family.
+![Study 1 full-route position RMSE](docs/assets/model-position-rmse.png)
 
-![Full-trajectory position RMSE for every model configuration and both scenarios](docs/assets/model-position-rmse.png)
+Singer's nominal 95% position regions contain truth at **94.8% / 95.0%** of timestamps; the tested CV settings cover about **98–99.5%**, indicating conservative uncertainty. These are **joint 2D regions at individual timestamps**, not a simultaneous confidence band for the route. Coverage measures uncertainty reliability, separately from accuracy; aggregate coverage can hide local miscalibration. Singer's velocity coverage is about 98%.
 
-![Empirical joint 2D position coverage and nominal 95% reference](docs/assets/position-uncertainty-coverage.png)
+[Coverage figure](docs/assets/position-uncertainty-coverage.png) · [Outage-specific errors](docs/assets/outage-position-rmse.png) · [Paired-seed consistency](docs/assets/paired-seed-consistency.png) · [Full-precision results](docs/methodology.md).
 
-Coverage concerns **joint 2D position regions at individual timestamps**, not a simultaneous confidence band for the whole trajectory. Singer's aggregate coverage is near 95%; all tested CV settings overcover. Calibration and accuracy are separate: near-nominal coverage does not establish small errors or calibration in every maneuver. Singer's velocity coverage is about 98%, so its uncertainty is not uniformly calibrated across state components.
+## Study 2 — calibrated, held-out research extension
 
-![Position RMSE restricted to the scheduled outage windows](docs/assets/outage-position-rmse.png)
+The [controlled study](docs/research-extension.md) uses constant velocity, smooth maneuvers, and abrupt finite maneuvers. Each family has one calibration path and two held-out paths. Nine candidates per model family are calibrated using seeds **200–209**; one global choice per family is frozen before testing seeds **300–319**. Test conditions have continuous positions or **6/20 s position outages**; velocity readings continue.
 
-The gains are specific to this route and these settings. [Paired-seed consistency](docs/assets/paired-seed-consistency.png) shows that Singer does not win every comparison against q=2.
+Selected CV **q=0.06** scores **0.661646 m**, versus **0.666673 m** for selected Singer (**SD=0.3 m/s², correlation time 9 s**). The score is an equally weighted mean of **18 per-path/per-availability median full-route RMSEs**, not a pooled timestamp RMSE. Original Singer still improves on original CV q=2/q=6 by **1.1%/7.4%**, but there is no consistent advantage over calibrated CV. Singer selects two grid boundaries; the declared grid was not expanded after inspecting results.
 
-## Interactive explorer
+![Study 2 held-out model comparison across motion and position availability](docs/assets/research/heldout-model-comparison.png)
 
-[Compact explorer screenshot](docs/assets/interactive-explorer-compact.jpg) · [Full-page explorer screenshot](docs/assets/interactive-explorer.jpg).
+Both calibrated models achieve mean position coverage near 95% with similar uncertainty-region areas. The separate gating ablation pairs ordinary and gated fusion on identical recordings, sharing underlying noise draws between clean and contaminated conditions with frozen parameters: with injected spikes, median paired RMSE reductions are **0.041–0.079 m**, alongside the individual losses reported above. These findings concern the new held-out routes; they qualify the original fixed-configuration findings without replacing them.
 
-Inspect trajectories, errors, phase-specific metrics, uncertainty regions, seed comparisons, and prediction playback. Browser controls select recorded seeds, scenarios, fusion methods, filtered/smoothed views, and display/playback options.
+[Trajectory families](docs/assets/research/trajectory-families.png) · [Calibration sensitivity](docs/assets/research/calibration-sensitivity.png) · [Coverage and sharpness](docs/assets/research/heldout-uncertainty-and-sharpness.png) · [Gating ablation](docs/assets/research/soft-gating-ablation.png) · [Predefined outage examples](docs/assets/research/predefined-outage-evolution.png) · [Protocol, full results, and interpretation](docs/research-extension.md).
 
-The default explorer shows **Singer with four sensor-fusion methods**: position only, velocity only, ordinary fusion, and gated fusion. The four-configuration **motion-model benchmark is a separate notebook section**. Browser controls explore precomputed runs; change `CONFIG` and rerun Python to change model or sensor assumptions.
+## Interactive explorer and technical details
 
-## Technical implementation details
+[Compact screenshot](docs/assets/interactive-explorer-compact.jpg) · [Full-page screenshot](docs/assets/interactive-explorer.jpg).
 
-NumPy implements CV-WNA discretization, Singer's exponential transition and integrated process covariance, sequential velocity/position updates, and Joseph-form covariance updates. The soft innovation gate inflates position measurement covariance: surprising observations are **downweighted, still used**, and not confirmed sensor faults. Offline RTS smoothing uses future observations and holds forward gate weights fixed; it is separate from the causal benchmark. [Mathematics and implementation details](docs/methodology.md) · [Independent mathematical validation](docs/validation.md).
+Inspect trajectories, errors, phase-specific metrics, uncertainty, seed comparisons, and prediction playback. Controls select recorded seeds, scenarios, fusion methods, filtered/smoothed views, and playback options. The default explorer shows **Singer with four fusion methods**: position only, velocity only, ordinary fusion, and gated fusion. Study 1's motion-model comparison is a separate notebook section; Study 2 uses a separate research runner. Browser controls explore precomputed runs; new model or sensor parameters require Python execution.
 
-## Reproducing the results
+The numerical engine uses motion-model discretization, sequential velocity/position updates, and Joseph-form covariance updates. The soft innovation gate inflates position measurement covariance: surprising observations are **downweighted and still used**. Offline RTS smoothing uses future observations and freezes forward gate weights; both studies' primary comparisons use causal filtering. [Mathematics and implementation](docs/methodology.md).
 
-Python 3.10+ is the documented starting requirement; Phase 1 verified **Python 3.12.2** in a fresh environment with [requirements.txt](requirements.txt). Other Python versions and minimum dependency versions were not tested. [Exact tested versions](docs/results/reproduction.json).
+## Reproducing the project
+
+Python 3.10+ is the documented starting requirement; **Python 3.12.2** was tested. Other Python versions and dependency minimums were not verified. [Environment details and original asset reproduction](docs/reproduction.md).
+
+**Interactive notebook and Study 1:**
 
 ```bash
 python3 -m venv .venv
@@ -89,33 +87,33 @@ python -m pip install -r requirements.txt
 jupyter lab
 ```
 
-Open `kalman_filter_interactive_lab.ipynb` and choose **Run → Run All**. Keep `CONFIG` unchanged to reproduce the tables. To explore other settings, edit that first configuration cell and rerun the notebook.
-
-After execution, export the existing standalone explorer from a new notebook cell:
+Open `kalman_filter_interactive_lab.ipynb` and choose **Run → Run All**. Keep `CONFIG` unchanged for Study 1; edit it and rerun Python for exploratory settings. After execution, export the standalone explorer from a new cell:
 
 ```python
 lab['export']('kalman_exports')
 ```
 
-Open `kalman_exports/kalman_explorer.html` in a modern browser. It needs no Python backend. To execute every notebook code cell and regenerate the documentation figures/CSV files:
+Open `kalman_exports/kalman_explorer.html` in a modern browser; no Python backend is needed. The [original documentation exporter](docs/reproduction.md#regenerating-study-1-figures-and-results) executes the notebook and regenerates Study 1 artifacts.
 
-```bash
-python scripts/export_docs.py --work-dir /tmp/kalman-docs
-```
+**Controlled Study 2:** follow the [separate runner instructions](docs/research-extension.md#metrics-implementation-and-reproduction). They load validated notebook definitions once, calibrate before held-out evaluation, and write results/figures outside the checkout. Running the notebook alone does not reproduce Study 2 or change its frozen protocol. [Numerical agreement versus file/recording hashes](docs/research-extension.md#independent-reproduction-and-recording-hashes).
 
-[Asset generation and validation](docs/reproduction.md) · [Historical deployment assessment](docs/deployment.md). No public deployment is included.
+**Validation:** install `requirements-test.txt`, then run `python -m pytest -q tests`. The 52 tests exercise the actual notebook implementation and research workflow without rerunning either complete experiment.
 
 ## Limitations
 
-Synthetic data, one route, and fixed model/sensor assumptions limit generalizability. The 30 seeds are sensor realizations, not independent trajectories. No real sensor recordings provide independent validation. Soft gating gives an approximate uncertainty model; aggregate coverage can hide local miscalibration. Offline smoothing cannot supply causal estimates at the original timestamp. This is a research/educational study with no production or safety-critical deployment claims. No parameter tuning or benchmark expansion was performed in Phase 1.
+Study 1 uses one fixed synthetic route; Study 2 uses three calibration and six held-out synthetic paths. Seeds represent sensor realizations, not independent trajectories. Shared noise streams across conditions and Study 2 variants create correlated comparisons; timestamps are also dependent. Finite calibration grids, fixed sensor assumptions, and continuously available velocity measurements limit generalizability. Singer's boundary selection does not establish an optimum beyond the tested grid. Neither study has independent real-world sensor validation or supports broad statistical-significance claims.
+
+Coverage can hide local miscalibration; soft-gate covariance is an approximate uncertainty model. Offline smoothing cannot supply causal estimates at the original timestamp. Mathematical validation establishes properties within tested domains, not real-world performance or production/safety-critical readiness.
 
 ## References and repository map
 
 [Kalman (1960), recursive linear estimation](https://doi.org/10.1115/1.3662552) · [Singer (1970), correlated acceleration model](https://doi.org/10.1109/TAES.1970.310128) · [Rauch, Tung & Striebel (1965), offline smoothing](https://doi.org/10.2514/3.3166).
 
-- `kalman_filter_interactive_lab.ipynb` — scientific implementation, explanations, saved outputs, explorer, benchmark.
-- `scripts/export_docs.py` — executes the notebook and exports presentation assets without duplicating its numerical engine.
-- `docs/assets/` — six scientific figures, compact/full-page browser screenshots, and the recorded prediction GIF.
-- `docs/results/` — full-precision per-seed/summary CSVs, default configuration, and execution provenance.
-- `docs/` — public methodology, reproducibility instructions, and deployment assessment.
-- `requirements.txt`, `.gitignore`, [LICENSE](LICENSE) — dependencies, local artifact exclusions, and MIT license.
+- `kalman_filter_interactive_lab.ipynb` — self-contained scientific implementation, explanations, explorer, and Study 1.
+- `scripts/export_docs.py` — notebook execution and original asset/result export.
+- `research/` — frozen Study 2 protocol, experiment/plot scripts, and full-precision results.
+- `docs/assets/` — figures, browser screenshots, and prediction GIF; Study 2 figures in `docs/assets/research/`.
+- `docs/results/` — original benchmark CSVs, configuration, and historical provenance.
+- `docs/` — methodology, reproduction, mathematical validation, research report, and historical deployment assessment. Deployment is not part of the project.
+- `tests/`, `requirements-test.txt` — mathematical/research validation; `requirements.txt` — runtime dependencies.
+- `.gitignore`, [LICENSE](LICENSE) — local artifact exclusions and MIT license.

@@ -1,6 +1,8 @@
 # Mathematical validation and regression
 
-Phase 3 validates the actual [notebook](../kalman_filter_interactive_lab.ipynb), without extracting its numerical engine into another implementation. The [test loader](../tests/notebook_loader.py) executes its imports, constants, and function definitions; it skips plotting magic, experiment launches, and benchmark execution. Independent reference calculations live only in tests. SciPy and pytest are [test dependencies](../requirements-test.txt), not notebook runtime dependencies.
+The core mathematical suite, introduced in Phase 3, validates the actual [notebook](../kalman_filter_interactive_lab.ipynb), without extracting its numerical engine into another implementation. The [test loader](../tests/notebook_loader.py) executes its imports, constants, and function definitions; it skips plotting magic, experiment launches, and benchmark execution. Independent reference calculations live only in tests. SciPy and pytest are [test dependencies](../requirements-test.txt), not notebook runtime dependencies.
+
+The current suite contains **52 tests: 39 core mathematical/regression checks plus 13 research-extension checks**. The latter cover Study 2 trajectory consistency, calibration/test separation, paired recordings, masks, metric definitions, estimator inputs, and aggregation; [research validation evidence](research-extension.md#validation-evidence) records their results.
 
 ## Reproduce the checks
 
@@ -18,7 +20,7 @@ Tested in a fresh Python 3.12.2 environment with NumPy 2.5.5, SciPy 1.18.1, pyte
 
 The suite prints measured errors. It includes eight real default-seed model runs as a cheap regression against published CSVs, and checks that CONFIG still matches its published snapshot. It does not rerun the complete 30-seed experiment.
 
-For complete reproduction, copy the public project to a temporary directory outside the checkout and run its existing exporter there:
+For complete **Study 1 notebook/explorer** reproduction, copy the public project to a temporary directory outside the checkout and run its existing exporter there:
 
 ```bash
 python /path/to/temporary-project/scripts/export_docs.py --work-dir /path/to/execution
@@ -47,7 +49,7 @@ These are controlled mathematical checks, not additional research scenarios. Upd
 
 ## Measured agreement
 
-**39 tests passed**, grouped as 9 motion, 8 filtering/gating/causality, 9 smoothing, 11 ellipse/metric, and 2 simulation/pairing/regression checks.
+The Phase 3 core run passed **39 tests**, grouped as 9 motion, 8 filtering/gating/causality, 9 smoothing, 11 ellipse/metric, and 2 simulation/pairing/regression checks.
 
 | Comparison | Maximum measured error |
 | --- | ---: |
@@ -84,6 +86,8 @@ No numerical defect was found in the tested domain. CONFIG, numerical cells, ben
 - Phase 3: `d7bff172b1b4d40c696ef13e4a83ae70ef260871b27ca9a1d96fdfcac01a7591`
 
 One complete isolated export executed all ten original code cells plus its export cell, sequentially and without cell errors. The regenerated 240 model records, eight model summaries, six paired summaries, and all 480 explorer metric records matched Phase 1 **byte for byte**. Using round-trip CSV parsing, every numeric column had maximum absolute and relative differences **0**, including coverage and paired win fractions; undefined-value masks also matched. No scientific conclusion changed. All nine existing presentation assets (including the GIF and both screenshots) and five published result/provenance files retain their original hashes; regenerated assets stayed in the temporary copy.
+
+These byte-identical results describe that execution environment, not a cross-environment guarantee. [Study 2 reproduction](research-extension.md#independent-reproduction-and-recording-hashes) distinguishes numerical agreement from recording hashes and CSV byte identity. Its experiment runner is separate from the notebook export above.
 
 The corrected Node smoke harness passed on the fresh HTML: 60 recordings, both modes, comparison/phase/gallery/benchmark/movie views, playback, stepping, scrubbing, looping, phase ranges, downweight markers and full-precision phase metrics. Its DOM/canvas stand-in is not a browser layout test. Separate real-browser checks confirmed scenario selection, native seed changes, smoothing, phase/gallery and benchmark navigation, movie playback/pause/step, and offline labeling, with no console warnings/errors. The default recording has no irregular timestamps, so the harness's irregular-clock branch was not exercised; Python tests cover irregular intervals.
 

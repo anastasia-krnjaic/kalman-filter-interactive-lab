@@ -1,0 +1,445 @@
+{
+  "protocol_version": 1,
+  "declared_utc": "2026-12-08T20:29:47.627863+00:00",
+  "baseline_commit": "8eb48fdf1f4f39ad94d5117d2febc4aff5cba2a5",
+  "notebook_sha256": "d7bff172b1b4d40c696ef13e4a83ae70ef260871b27ca9a1d96fdfcac01a7591",
+  "duration_s": 100.0,
+  "dt_s": 0.1,
+  "sensor_interval_s": 0.5,
+  "trajectories": [
+    {
+      "id": "cv_cal",
+      "family": "constant_velocity",
+      "split": "calibration",
+      "parameters": {
+        "velocity": [
+          1.2,
+          0.4
+        ]
+      }
+    },
+    {
+      "id": "cv_test_a",
+      "family": "constant_velocity",
+      "split": "heldout",
+      "parameters": {
+        "velocity": [
+          2.0,
+          -0.3
+        ]
+      }
+    },
+    {
+      "id": "cv_test_b",
+      "family": "constant_velocity",
+      "split": "heldout",
+      "parameters": {
+        "velocity": [
+          0.65,
+          1.1
+        ]
+      }
+    },
+    {
+      "id": "smooth_cal",
+      "family": "smooth",
+      "split": "calibration",
+      "parameters": {
+        "drift": [
+          1.2,
+          0.15
+        ],
+        "amplitude": [
+          0.8,
+          0.7
+        ],
+        "period_s": 40.0,
+        "phase_rad": 0.0
+      }
+    },
+    {
+      "id": "smooth_test_a",
+      "family": "smooth",
+      "split": "heldout",
+      "parameters": {
+        "drift": [
+          1.6,
+          -0.1
+        ],
+        "amplitude": [
+          1.1,
+          1.0
+        ],
+        "period_s": 28.0,
+        "phase_rad": 0.4
+      }
+    },
+    {
+      "id": "smooth_test_b",
+      "family": "smooth",
+      "split": "heldout",
+      "parameters": {
+        "drift": [
+          0.8,
+          0.2
+        ],
+        "amplitude": [
+          0.6,
+          1.2
+        ],
+        "period_s": 55.0,
+        "phase_rad": -0.6
+      }
+    },
+    {
+      "id": "abrupt_cal",
+      "family": "abrupt",
+      "split": "calibration",
+      "parameters": {
+        "initial_velocity": [
+          1.5,
+          0.0
+        ],
+        "ramps": [
+          {
+            "start_s": 40.0,
+            "end_s": 42.0,
+            "target_velocity": [
+              0.2,
+              1.6
+            ]
+          },
+          {
+            "start_s": 70.0,
+            "end_s": 72.0,
+            "target_velocity": [
+              -1.1,
+              0.4
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "abrupt_test_a",
+      "family": "abrupt",
+      "split": "heldout",
+      "parameters": {
+        "initial_velocity": [
+          2.0,
+          0.0
+        ],
+        "ramps": [
+          {
+            "start_s": 40.0,
+            "end_s": 41.0,
+            "target_velocity": [
+              -0.4,
+              1.8
+            ]
+          },
+          {
+            "start_s": 65.0,
+            "end_s": 66.0,
+            "target_velocity": [
+              1.4,
+              -0.6
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "abrupt_test_b",
+      "family": "abrupt",
+      "split": "heldout",
+      "parameters": {
+        "initial_velocity": [
+          0.8,
+          0.5
+        ],
+        "ramps": [
+          {
+            "start_s": 40.0,
+            "end_s": 44.0,
+            "target_velocity": [
+              1.9,
+              -0.7
+            ]
+          },
+          {
+            "start_s": 75.0,
+            "end_s": 78.0,
+            "target_velocity": [
+              -0.5,
+              -1.3
+            ]
+          }
+        ]
+      }
+    }
+  ],
+  "trajectory_equations": {
+    "constant_velocity": "p(t)=v*t, v(t)=v, a(t)=0; p(0)=(0,0).",
+    "smooth": "theta=2*pi*t/period+phase; v=(drift_x+A_x*sin(theta), drift_y+A_y*cos(theta)); p=(drift_x*t+A_x*(cos(phase)-cos(theta))/omega, drift_y*t+A_y*(sin(theta)-sin(phase))/omega); a=omega*(A_x*cos(theta),-A_y*sin(theta)).",
+    "abrupt": "Each target velocity change uses continuous cubic smoothstep s(u)=3*u^2-2*u^3 for u=clip((t-start)/(end-start),0,1). v=v0+sum(delta_v*s); p=v0*t+sum(delta_v*((end-start)*(u^3-u^4/2)+max(t-end,0))). Finite acceleration, no velocity jumps."
+  },
+  "phases": [
+    {
+      "name": "Before probe",
+      "start": 0.0,
+      "end": 40.0
+    },
+    {
+      "name": "Predefined observation probe",
+      "start": 40.0,
+      "end": 60.0
+    },
+    {
+      "name": "After probe",
+      "start": 60.0,
+      "end": 100.0
+    }
+  ],
+  "availability": [
+    {
+      "id": "continuous",
+      "outage_windows": []
+    },
+    {
+      "id": "short",
+      "outage_windows": [
+        [
+          40.0,
+          46.0
+        ]
+      ]
+    },
+    {
+      "id": "extended",
+      "outage_windows": [
+        [
+          40.0,
+          60.0
+        ]
+      ]
+    }
+  ],
+  "outage_alignment": "Both outages start at the predeclared observation-probe phase boundary (40 s); this is the first velocity-ramp start for abrupt motion. Smooth acceleration varies continuously. These are position-only outages; velocity continues every 0.5 s. Windows include start and exclude end.",
+  "seeds": {
+    "calibration": [
+      200,
+      201,
+      202,
+      203,
+      204,
+      205,
+      206,
+      207,
+      208,
+      209
+    ],
+    "heldout": [
+      300,
+      301,
+      302,
+      303,
+      304,
+      305,
+      306,
+      307,
+      308,
+      309,
+      310,
+      311,
+      312,
+      313,
+      314,
+      315,
+      316,
+      317,
+      318,
+      319
+    ]
+  },
+  "candidates": {
+    "cv_q": [
+      0.02,
+      0.06,
+      0.2,
+      0.6,
+      2.0,
+      6.0,
+      18.0,
+      54.0,
+      162.0
+    ],
+    "singer_sd": [
+      0.3,
+      1.0,
+      3.0
+    ],
+    "singer_tau": [
+      1.0,
+      3.0,
+      9.0
+    ]
+  },
+  "calibration_conditions": [
+    "continuous",
+    "extended"
+  ],
+  "ablation_conditions": [
+    "continuous",
+    "extended"
+  ],
+  "calibration": {
+    "method": "Gated fusion",
+    "spike_probability": 0.01,
+    "objective": "For each candidate: mean of six equally weighted cells (3 calibration trajectories x2 conditions), each cell median full-route position RMSE across seeds200-209. One global choice per model family.",
+    "tie_break": "Candidates within1e-12 m of minimum score tie. Choose earliest candidate: CV ascending q; Singer ascending SD then ascending tau.",
+    "tie_tolerance_m": 1e-12,
+    "freeze": "Write selection.json with protocol SHA256, calibration CSV SHA256, all scores and chosen parameters before any held-out filtering. Never change protocol or expand grids after held-out inspection."
+  },
+  "primary_configurations": [
+    "calibrated_cv",
+    "calibrated_singer",
+    "original_cv_q2",
+    "original_cv_q6",
+    "original_singer"
+  ],
+  "original_configurations": {
+    "original_cv_q2": {
+      "model": "cv_white_noise",
+      "q": 2.0
+    },
+    "original_cv_q6": {
+      "model": "cv_white_noise",
+      "q": 6.0
+    },
+    "original_singer": {
+      "model": "singer",
+      "sd": 1.0,
+      "tau": 3.0
+    }
+  },
+  "primary_method": "Gated fusion",
+  "primary_spike_probability": 0.01,
+  "ablation": {
+    "spike_probabilities": [
+      0.0,
+      0.01
+    ],
+    "methods": [
+      "Ordinary fusion",
+      "Gated fusion"
+    ],
+    "configurations": [
+      "calibrated_cv",
+      "calibrated_singer"
+    ],
+    "gate_probability": 0.99,
+    "selection": "Frozen calibrated parameters from contaminated gated calibration; no recalibration for clean/ordinary data."
+  },
+  "sensor_and_prior": "Reuse notebook make_trial and original CONFIG noise assumptions, independent random streams, initial zero mean and 2 m/2 m/s position/velocity prior SD. Singer acceleration prior SD equals candidate stationary SD; CV acceleration slots deterministic zero. Underlying Gaussian draws and spike offsets remain shared across availability and spike-probability conditions. Never pass truth, phases or injection labels to run_filter.",
+  "metrics": {
+    "position_rmse": "sqrt(mean(sum((estimate_xy-truth_xy)^2,axis=1))) over1000 times .1..100",
+    "velocity_rmse": "same2Dvector RMSE for velocity",
+    "outage_rmse": "position vector RMSE over all timestamps within actual position-outage windows; NaN ifnone",
+    "position_coverage": "mean(e_xy.T solve(P_xy,e_xy)<=chi2_2(.95)); alltimes",
+    "outage_coverage": "same overoutage timestamps; NaN ifnone",
+    "mean_position_area": "mean(pi*chi2_2(.95)*sqrt(det(P_xy))) in m^2; pointwise joint95%ellipse area",
+    "outage_mean_position_area": "same overoutage timestamps; NaN ifnone",
+    "p95_error": "95th percentile of position error magnitude, linear interpolation",
+    "p99_error": "99th percentile of position error magnitude, linear interpolation",
+    "nominal_downweighted_fraction": "downweighted available position readings / available non-injected readings",
+    "spike_downweighted_fraction": "downweighted available injected readings / available injected readings; NaN ifzero injected"
+  },
+  "aggregation": {
+    "per_trajectory": "group configuration,method,availability,spike_probability,trajectory: RMSE/tail metrics median plus25th/75th percentiles over20 seeds; coverage and area arithmetic mean. No pooled timestamp significance.",
+    "per_family": "Same summaries pooling two equally represented held-out variants (40 runs per cell).",
+    "overall_score": "Equally weighted arithmetic mean of18 per-trajectory/per-availability median full-route RMSEs, for each primary configuration.",
+    "paired": "Join by trajectory,availability,seed,spike_probability before differences. Report median(target-reference),25th/75th percentiles using linear interpolation, strict win fraction difference<-1e-12, tie fraction abs(difference)<=1e-12. Include full-route,outage and velocity RMSE differences. NaNs excluded only for undefined metrics, counts retained.",
+    "primary_pairs": [
+      [
+        "calibrated_singer",
+        "calibrated_cv"
+      ],
+      [
+        "original_singer",
+        "original_cv_q2"
+      ],
+      [
+        "original_singer",
+        "original_cv_q6"
+      ],
+      [
+        "calibrated_cv",
+        "original_cv_q2"
+      ],
+      [
+        "calibrated_cv",
+        "original_cv_q6"
+      ],
+      [
+        "calibrated_singer",
+        "original_singer"
+      ]
+    ],
+    "ablation_pairs": "Gated minus ordinary per frozen configuration; separate clean and contaminatedconditions; bothfullpositionRMSE andp95/p99 errors.",
+    "reporting": "Descriptive paired comparisons. Seeds are sensor realizations on six fixedheldoutpaths. No broad statistical significance, no real-world generalization.",
+    "downweight_fractions": "Pool numerator and denominator counts across each reporting group separately for nominal and injected available readings. Undefined when pooled denominator is zero. Retain per-run fractions and counts, including undefined values, in raw records."
+  },
+  "examples": [
+    {
+      "trajectory": "cv_test_a",
+      "seed": 300,
+      "availability": "extended",
+      "configurations": [
+        "calibrated_cv",
+        "calibrated_singer"
+      ],
+      "spike_probability": 0.01,
+      "method": "Gated fusion"
+    },
+    {
+      "trajectory": "smooth_test_a",
+      "seed": 300,
+      "availability": "extended",
+      "configurations": [
+        "calibrated_cv",
+        "calibrated_singer"
+      ],
+      "spike_probability": 0.01,
+      "method": "Gated fusion"
+    },
+    {
+      "trajectory": "abrupt_test_a",
+      "seed": 300,
+      "availability": "extended",
+      "configurations": [
+        "calibrated_cv",
+        "calibrated_singer"
+      ],
+      "spike_probability": 0.01,
+      "method": "Gated fusion"
+    }
+  ],
+  "expected_runs": {
+    "calibration_logical": 1080,
+    "heldout_logical": 1800,
+    "ablation_logical": 1920,
+    "total_logical": 4800,
+    "unique_filter_runs_min": 3600,
+    "unique_filter_runs_max": 4320,
+    "heldout_unique_formula": "360*(3+I[selected CV not q2/q6]+I[selected Singer not SD1,tau3])",
+    "ablation_additional_unique": 1440,
+    "example_time_rows": 6000
+  },
+  "execution": {
+    "float_precision": "float64; CSV17significantdigits; undefinedvalues empty/NaN, neverzero",
+    "cache_key": "trajectory,condition,seed,spike_probability,motionfamily,parameters,method; reusablemetricsnotfullfilterhistories",
+    "protocol_changes": "None after declaration. Freeze protocol hash before calibration. Hash mismatches must stop resume.",
+    "no_original_changes": "Do notmodify notebook,CONFIG,originalresults,originalfigures or explorer; no smoothing in research comparisons."
+  }
+}

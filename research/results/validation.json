@@ -1,0 +1,145 @@
+{
+  "checks": [
+    "Protocol and selection bytes unchanged from pre-execution snapshots; protocol, calibration, notebook hashes match",
+    "All 18 calibration objectives independently recomputed using statistics.median/math.fsum; deterministic global choices match",
+    "Exact 4800 logical Cartesian records, 4320 unique estimator inputs, 480 reused records; paired recording hashes and availability counts match",
+    "All four aggregate tables, overall scores, 162 primary and 72 ablation paired summaries independently recomputed; undefined values preserved",
+    "6000 prespecified time-series rows; exact example identities and outage masks; recomputed RMSE, coverage and sharpness match raw metrics",
+    "All recorded output SHA256 values and execution counts match provenance"
+  ],
+  "maximum_absolute_differences": {
+    "calibration_scores": 2.220446049250313e-16,
+    "per_run_fractions": 0,
+    "reused_results": 0,
+    "heldout-summary.csv": 7.105427357601002e-15,
+    "heldout-trajectory-summary.csv": 3.552713678800501e-15,
+    "ablation-summary.csv": 1.7763568394002505e-15,
+    "ablation-trajectory-summary.csv": 3.552713678800501e-15,
+    "heldout-overall.csv": 1.1102230246251565e-16,
+    "paired-summary.csv": 0,
+    "ablation-paired-summary.csv": 0,
+    "outage-timeseries.csv": 1.7763568394002505e-15
+  },
+  "numeric_values_checked": {
+    "calibration_scores": 74,
+    "per_run_fractions": 9600,
+    "reused_results": 9600,
+    "heldout-summary.csv": 1170,
+    "heldout-trajectory-summary.csv": 2340,
+    "ablation-summary.csv": 1248,
+    "ablation-trajectory-summary.csv": 2496,
+    "heldout-overall.csv": 5,
+    "paired-summary.csv": 1134,
+    "ablation-paired-summary.csv": 504,
+    "outage-timeseries.csv": 6036
+  },
+  "counts": {
+    "calibration": 1080,
+    "heldout": 1800,
+    "ablation": 1920,
+    "calibration_paired_recordings": 60,
+    "calibration_undefined_spike_fractions": 162,
+    "heldout_paired_recordings": 360,
+    "heldout_undefined_spike_fractions": 0,
+    "ablation_paired_recordings": 480,
+    "ablation_undefined_spike_fractions": 960,
+    "logical_results": 4800,
+    "unique_filter_keys": 4320,
+    "reused_results": 480,
+    "heldout-summary.csv": 45,
+    "heldout-trajectory-summary.csv": 90,
+    "ablation-summary.csv": 48,
+    "ablation-trajectory-summary.csv": 96,
+    "paired-summary.csv": 162,
+    "ablation-paired-summary.csv": 72,
+    "outage-timeseries.csv": 6000
+  },
+  "maximum_relative_differences": {
+    "calibration_scores": 2.0544013993556142e-16,
+    "per_run_fractions": 0,
+    "reused_results": 0,
+    "heldout-summary.csv": 2.444995883300242e-16,
+    "heldout-trajectory-summary.csv": 4.0879653133320174e-16,
+    "ablation-summary.csv": 2.4419961499549785e-16,
+    "ablation-trajectory-summary.csv": 4.3609596647942463e-16,
+    "heldout-overall.csv": 1.6484587155413587e-16,
+    "paired-summary.csv": 0,
+    "ablation-paired-summary.csv": 0,
+    "outage-timeseries.csv": 1.5287515132335656e-16
+  },
+  "largest_difference_locations": {
+    "calibration_scores": {
+      "field": "cv_q54",
+      "actual": 1.0808238594204527,
+      "independent": 1.0808238594204524
+    },
+    "per_run_fractions": {
+      "field": "calibration",
+      "actual": 0.005025125628140704,
+      "independent": 0.005025125628140704
+    },
+    "reused_results": {
+      "field": "seed",
+      "actual": 300.0,
+      "independent": 300.0
+    },
+    "heldout-summary.csv": {
+      "field": "outage_mean_position_area",
+      "actual": 40.406776729316924,
+      "independent": 40.40677672931692
+    },
+    "heldout-trajectory-summary.csv": {
+      "field": "mean_position_area",
+      "actual": 14.530566990735988,
+      "independent": 14.530566990735991
+    },
+    "ablation-summary.csv": {
+      "field": "outage_mean_position_area",
+      "actual": 12.119141340882631,
+      "independent": 12.119141340882633
+    },
+    "ablation-trajectory-summary.csv": {
+      "field": "outage_mean_position_area",
+      "actual": 12.377248238222755,
+      "independent": 12.377248238222752
+    },
+    "heldout-overall.csv": {
+      "field": "original_singer",
+      "actual": 0.6734915555713848,
+      "independent": 0.6734915555713847
+    },
+    "paired-summary.csv": {
+      "field": "total",
+      "actual": 40.0,
+      "independent": 40
+    },
+    "ablation-paired-summary.csv": {
+      "field": "total",
+      "actual": 40.0,
+      "independent": 40
+    },
+    "outage-timeseries.csv": {
+      "field": "outage_mean_position_area",
+      "actual": 12.371196131411203,
+      "independent": 12.371196131411205
+    }
+  },
+  "selected": {
+    "cv": {
+      "config_id": "cv_q0.06",
+      "independent_score": 0.6591786907454024,
+      "boundary_parameters": []
+    },
+    "singer": {
+      "config_id": "singer_sd0.3_tau9",
+      "independent_score": 0.6581055807365758,
+      "boundary_parameters": [
+        "acceleration_sd",
+        "correlation_time"
+      ]
+    }
+  },
+  "total_numeric_values_checked": 34207,
+  "maximum_absolute_difference": 7.105427357601002e-15,
+  "status": "passed"
+}
