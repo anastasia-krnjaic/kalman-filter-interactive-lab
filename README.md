@@ -76,7 +76,7 @@ The default explorer shows **Singer with four sensor-fusion methods**: position 
 
 ## Technical implementation details
 
-NumPy implements CV-WNA discretization, Singer's exponential transition and integrated process covariance, sequential velocity/position updates, and Joseph-form covariance updates. The soft innovation gate inflates position measurement covariance: surprising observations are **downweighted, still used**, and not confirmed sensor faults. Offline RTS smoothing uses future observations and holds forward gate weights fixed; it is separate from the causal benchmark. [Mathematics and implementation details](docs/methodology.md).
+NumPy implements CV-WNA discretization, Singer's exponential transition and integrated process covariance, sequential velocity/position updates, and Joseph-form covariance updates. The soft innovation gate inflates position measurement covariance: surprising observations are **downweighted, still used**, and not confirmed sensor faults. Offline RTS smoothing uses future observations and holds forward gate weights fixed; it is separate from the causal benchmark. [Mathematics and implementation details](docs/methodology.md) · [Independent mathematical validation](docs/validation.md).
 
 ## Reproducing the results
 
@@ -103,7 +103,7 @@ Open `kalman_exports/kalman_explorer.html` in a modern browser. It needs no Pyth
 python scripts/export_docs.py --work-dir /tmp/kalman-docs
 ```
 
-[Asset generation and validation](docs/reproduction.md) · [Future GitHub Pages feasibility](docs/deployment.md). No public deployment is included.
+[Asset generation and validation](docs/reproduction.md) · [Historical deployment assessment](docs/deployment.md). No public deployment is included.
 
 ## Limitations
 

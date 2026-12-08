@@ -137,7 +137,7 @@ def export_results(ns, work_dir):
                    '30 seeds: shared available positions, all velocities and truth agree across scenarios'],
     }
     (results / 'reproduction.json').write_text(json.dumps(metadata, indent=2) + '\n')
-    # Reuse the existing harness verbatim; a known failure is documented separately.
+    # Export the notebook's embedded harness for separate validation.
     (work_dir / 'original-interaction-harness.js').write_text(ns['_INTERACTION_HARNESS'])
     print(summary.to_string(index=False))
     print(paired.to_string(index=False))

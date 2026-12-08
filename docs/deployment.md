@@ -1,5 +1,7 @@
 # Standalone explorer: deployment feasibility
 
+Historical Phase 1 feasibility assessment. GitHub Pages deployment has since been removed from the roadmap; this document is retained for provenance, not as a planned phase.
+
 The existing explorer is suitable for a static GitHub Pages demo in a later phase. Python performs the simulation, filtering, smoothing, and metric calculations before export; the browser displays those saved results. No server-side Python or new application framework is needed.
 
 This phase investigates feasibility only. No Pages configuration, deployment workflow, repository settings, or remote settings were changed. The large standalone HTML was generated outside the repository and is not included in the Phase 1 files.

@@ -138,11 +138,11 @@ The explorer precomputes both filtered and smoothed histories even though defaul
 
 The experiment uses synthetic observations, one route, fixed sensor assumptions, one Singer setting, and three CV settings. It includes no independent validation on real-world sensor recordings, no parameter-optimization study, and no expanded scenario search. The soft gate is a heuristic robustness mechanism; aggregate empirical coverage alone does not establish a fully calibrated posterior. Offline smoothing requires future data. The work supports a computational study and educational laboratory, with no safety-critical or production-deployment claim.
 
-The source review also identified issues retained for a later phase:
+Phase 3 independently validates the numerical implementation; see [validation methods and measured agreement](validation.md).
 
-1. **Historical notebook metadata is stale.** It refers to a “Constant Velocity baseline (Q=0),” a two-model comparison, an earlier approximate runtime, and an interactive UI not fully re-executed in that packaging pass. Current executable code uses positive-q CV-WNA and four configurations. Use the current code and [reproduction record](results/reproduction.json) for this phase's settings and checks.
-2. **The embedded JavaScript smoke harness contains an outdated data access.** It accesses `records.position`, although the current compressed export stores positions in each decoded run. Its failure at that access is a harness issue, not evidence that the application itself fails. Browser checks must be reported separately; the unmodified harness cannot be claimed to pass.
-3. **Historical parameter-selection timing is not independently established.** Notebook prose describes the settings as pre-declared. This workspace has no Git metadata with which to verify that history. Phase 1 preserves the supplied values and performs no tuning; this does not independently substantiate how they were originally selected.
-4. **Simulator labels need careful reading.** Existing UI headings include “Injected faults flagged.” Those labels concern known synthetic injections and do not establish that any flagged real observation would be faulty.
+- The stale custom notebook metadata (Q=0 and two-model descriptions) was corrected, and obsolete validation claims were replaced by a link to current evidence.
+- The embedded JavaScript harness now reads positions from the selected decoded run. Its smoke results are reported separately from real-browser checks.
+- Historical parameter-selection timing is not independently established. Phase 1 preserved the supplied values without tuning; the available release history does not establish when those values were originally selected.
+- Existing UI headings such as “Injected faults flagged” refer to known synthetic injections, not confirmed faults in real observations.
 
-These observations are documented without mathematical corrections, algorithm changes, or changes to interactive behavior.
+No numerical equation, experiment setting, benchmark definition, or interactive behavior changed in Phase 3.
